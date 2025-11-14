@@ -1,0 +1,343 @@
+darun bayz, [11/14/2025 6:48 PM]
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio — Darun Bayz</title>
+  <style>
+    /* ---------- Reset & base ---------- */
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#3b82f6;
+      --accent-2:#06b6d4;
+      --shadow: 0 6px 18px rgba(18, 38, 63, 0.08);
+      --radius:12px;
+      font-family: Inter, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#eef2f7 60%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:28px;
+    }
+    a{color:inherit}
+
+    /* ---------- Layout ---------- */
+    .container{max-width:1100px;margin:0 auto}
+    .grid{
+      display:grid;
+      gap:22px;
+      grid-template-columns: 320px 1fr;
+    }
+    @media (max-width:880px){
+      .grid{grid-template-columns:1fr}
+      .left, .right{order:unset}
+    }
+
+    /* ---------- Left column (dashboard) ---------- */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .dashboard{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .avatar{
+      width:84px;height:84px;border-radius:12px;overflow:hidden;flex:0 0 84px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;
+    }
+    .profile-info h1{margin:0;font-size:20px}
+    .profile-info p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    .tags{
+      margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;
+    }
+    .tag{
+      background:#f1f5f9;padding:6px 10px;border-radius:999px;font-size:12px;color:#0f172a;
+      border:1px solid rgba(15,23,42,0.04);
+    }
+
+    .section-title{
+      display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;
+    }
+    .section-title h3{margin:0;font-size:15px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* four tag sections (stacked) */
+    .tag-sections{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:440px){ .tag-sections{grid-template-columns:1fr} }
+    .tag-box{
+      background:#fff;padding:10px;border-radius:10px;border:1px solid rgba(15,23,42,0.04);
+      min-height:72px;
+    }
+    .tag-box .title{font-weight:600;margin-bottom:8px;font-size:13px}
+    .tag-box .mini-tags{display:flex;flex-wrap:wrap;gap:8px}
+
+    /* ---------- Right column ---------- */
+    .right{display:flex;flex-direction:column;gap:18px}
+    .about, .skills, .projects, .contact{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .about p{color:var(--muted);margin-top:8px}
+
+    /* Skills */
+    .skills-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .skill-pill{background:linear-gradient(180deg,#fff,#fbfdff);padding:8px 12px;border-radius:999px;border:1px solid rgba(15,23,42,0.06);font-size:13px}
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    @media (max-width:720px){ .projects-grid{grid-template-columns:1fr} }
+    .project-card{background:#fff;border-radius:10px;padding:12px;border:1px solid rgba(15,23,42,0.04);display:flex;gap:12px;align-items:flex-start}
+    .project-thumb{width:84px;height:64px;border-radius:8px;background:#e6eefc;flex:0 0 84px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700}
+    .project-info h4{margin:0 0 6px 0;font-size:14px}
+    .project-info p{margin:0;color:var(--muted);font-size:13px}
+    .project-tech{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+
+    /* Contact form */
+    form{display:grid;gap:10px}
+    input[type="text"], input[type="email"], input[type="tel"], textarea{
+
+darun bayz, [11/14/2025 6:48 PM]
+padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,0.08);font-size:14px;
+      background: #fbfdff;
+    }
+    textarea{min-height:100px;resize:vertical;padding-top:10px}
+    .btn{
+      display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;border:none;font-weight:600;cursor:pointer;text-align:center;
+      box-shadow: 0 6px 18px rgba(59,130,246,0.18);
+    }
+    .muted-note{font-size:13px;color:var(--muted)}
+
+    /* little footer */
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="grid">
+      <!-- LEFT: Dashboard -->
+      <aside class="left card">
+        <div class="dashboard">
+          <div class="avatar" aria-hidden="true">
+            DB
+          </div>
+          <div class="profile-info">
+            <h1>Darun Bayz</h1>
+            <p>Computer Science Student — Sulaimani University</p>
+            <div class="tags" aria-hidden="true">
+              <span class="tag">Web Dev</span>
+              <span class="tag">Java</span>
+              <span class="tag">Data Structures</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="section-title"><h3>Quick info</h3><span class="small">Ranya, Kurdistan</span></div>
+          <p class="small">Portfolio — dashboard of projects, skills, and contact. This page is editable: change any text or image to personalize it.</p>
+        </div>
+
+        <div class="tag-sections" aria-label="Tags sections">
+          <div class="tag-box">
+            <div class="title">Languages</div>
+            <div class="mini-tags">
+              <span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span>
+            </div>
+          </div>
+          <div class="tag-box">
+            <div class="title">Frameworks</div>
+            <div class="mini-tags">
+              <span class="tag">Spring</span><span class="tag">React</span><span class="tag">Bootstrap</span>
+            </div>
+          </div>
+          <div class="tag-box">
+            <div class="title">Tools</div>
+            <div class="mini-tags">
+              <span class="tag">Git</span><span class="tag">MySQL</span><span class="tag">Docker</span>
+            </div>
+          </div>
+          <div class="tag-box">
+            <div class="title">Interests</div>
+            <div class="mini-tags">
+              <span class="tag">AI</span><span class="tag">Web</span><span class="tag">Security</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: Main content -->
+      <main class="right">
+        <!-- About -->
+        <section class="about">
+          <div class="section-title"><h3>About Me</h3><span class="small">Who I am</span></div>
+          <p>
+            Hello — I'm <strong>Darun</strong> from Ranya. I study Computer Science at Sulaimani University.
+            Currently I’m learning advanced Java, web development, and data structures. I build small apps and websites to practice what I study, and I'm interested in AI, security, and user-focused design.
+          </p>
+          <p class="small" style="margin-top:10px">
+            Replace this paragraph with your own: what you studied, what you’re doing now (courses, projects, job, internships), and what you want to learn next.
+          </p>
+        </section>
+
+        <!-- Skills -->
+        <section class="skills">
+          <div class="section-title"><h3>Skills</h3><span class="small">Languages, frameworks & libraries</span></div>
+
+          <div class="skills-list" aria-label="skills">
+            <div class="skill-pill">Java</div>
+            <div class="skill-pill">JavaScript (ES6+)</div>
+            <div class="skill-pill">HTML & CSS</div>
+            <div class="skill-pill">React</div>
+            <div class="skill-pill">Spring Boot</div>
+            <div class="skill-pill">Python</div>
+            <div class="skill-pill">MySQL</div>
+
+darun bayz, [11/14/2025 6:48 PM]
+<div class="skill-pill">Git / GitHub</div>
+          </div>
+
+          <div style="margin-top:12px" class="muted-note">
+            Tips: list libraries, frameworks and tools you know (e.g. jQuery, Node.js, Express, Bootstrap, NumPy) and your skill level if you want (beginner / intermediate / advanced).
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="projects">
+          <div class="section-title"><h3>Projects</h3><span class="small">A few highlights</span></div>
+
+          <div class="projects-grid">
+            <!-- Project 1 -->
+            <article class="project-card">
+              <div class="project-thumb" aria-hidden="true">P1</div>
+              <div class="project-info">
+                <h4>Student Management System</h4>
+                <p>A Java Swing app (JOptionPane input/output) to manage student records: add, update, search and report.</p>
+                <div class="project-tech">
+                  <span class="tag">Java</span><span class="tag">JDBC</span><span class="tag">MySQL</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card">
+              <div class="project-thumb" aria-hidden="true">P2</div>
+              <div class="project-info">
+                <h4>Personal Portfolio Website</h4>
+                <p>A responsive website built with HTML/CSS and a bit of JavaScript to show projects and contact form.</p>
+                <div class="project-tech">
+                  <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-card">
+              <div class="project-thumb" aria-hidden="true">P3</div>
+              <div class="project-info">
+                <h4>Encryption CLI Tool</h4>
+                <p>A simple command-line tool implementing Caesar cipher to learn about text processing and security basics.</p>
+                <div class="project-tech">
+                  <span class="tag">Python</span><span class="tag">CLI</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 4 -->
+            <article class="project-card">
+              <div class="project-thumb" aria-hidden="true">P4</div>
+              <div class="project-info">
+                <h4>Mini E-commerce UI</h4>
+                <p>Frontend prototype showcasing product listing, cart and checkout interactions (no payment integration).</p>
+                <div class="project-tech">
+                  <span class="tag">React</span><span class="tag">CSS</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div style="margin-top:10px" class="small muted-note">
+            For each project, add a short description: what you built, what you learned, the main technologies, and a link to the code or live demo (GitHub/Netlify).
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact">
+          <div class="section-title"><h3>Contact</h3><span class="small">Get in touch</span></div>
+
+          <form id="contactForm">
+            <input id="name" type="text" placeholder="Your name" required />
+            <input id="email" type="email" placeholder="Email (you@example.com)" required />
+            <input id="phone" type="tel" placeholder="Mobile number (optional)" />
+            <textarea id="message" placeholder="Your message or what you want to discuss" required></textarea>
+
+            <div style="display:flex;gap:10px;align-items:center">
+              <button type="submit" class="btn">Send message</button>
+              <div class="small muted-note">Or email me at <strong>your-email@example.com</strong> (replace this)</div>
+            </div>
+          </form>
+
+          <p class="small muted-note" style="margin-top:10px">
+            Note: This form uses your mail client to send the message.
+
+darun bayz, [11/14/2025 6:48 PM]
+Replace the email in the JS below with your real email if you want the mailto link to go to you.
+          </p>
+        </section>
+
+      </main>
+    </div>
+
+    <footer>
+      Created by Darun • Student @ Sulaimani University
+    </footer>
+  </div>
+
+  <script>
+    // Contact form: builds a mailto: link and opens the user's email client.
+    (function(){
+      const form = document.getElementById('contactForm');
+
+      // REPLACE this with your real email address:
+      const RECIPIENT_EMAIL = 'your-email@example.com';
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if(!name  !email  !message){
+          alert('Please fill name, email and message.');
+          return;
+        }
+
+        const subject = encodeURIComponent('Portfolio contact from ' + name);
+        const bodyLines = [
+          Name: ${name},
+          Email: ${email},
+          Phone: ${phone || '-'},
+          '',
+          'Message:',
+          message
+        ];
+        const body = encodeURIComponent(bodyLines.join('\n'));
+        // Build mailto link. This opens the user's default mail program.
+        const mailto = mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body};
+        window.location.href = mailto;
+      });
+    })();
+  </script>
+</body>
+</html>
